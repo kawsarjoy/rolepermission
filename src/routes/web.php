@@ -1,6 +1,6 @@
 <?php
 
-
+  if(!config('permissions-config.disable-package-route')){
     Route::group(['namespace' => 'KawsarJoy\RolePermission\Http\Controllers', 
                   'middleware' => ['web', 'auth']], function(){        
 
@@ -11,3 +11,4 @@
         Route::post('add-role', 'ManageRolePermissionController@addRole')->name('addRole');
         Route::post('add-permission', 'ManageRolePermissionController@addPermission')->name('addPermission');
     });
+  }

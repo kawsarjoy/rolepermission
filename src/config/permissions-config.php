@@ -7,5 +7,6 @@
         'primary-key' => 'id',
         'name' => 'name',
         'login-route' => 'login',
-        'table-prefix' => ''
+        'table-prefix' => '',
+        'disable-package-route' => true
     ];
