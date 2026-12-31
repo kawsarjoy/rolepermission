@@ -23,7 +23,7 @@ class CheckPermission
             return redirect()->route(config('permissions-config.login-route'));
         }        
         
-        if ($request->user()->hasPermission($request->route()->action['as'])) {
+        if (isset($request->route()->action['as']) && $request->user()->hasPermission($request->route()->action['as'])) {
             return $next($request);
         }
         else if ($request->user()->hasPermission(explode('|', $permissions))) {
